@@ -29,7 +29,7 @@ compose.resources {
 
 dependencies {
     implementation(project(":shared"))
-    implementation(compose.desktop.currentOs)
+    implementation(libs.jetbrains.compose.ui)
     implementation(libs.jetbrains.compose.resources)
     implementation(libs.kotlinx.coroutines.swing)
     implementation(libs.napier)

@@ -54,6 +54,9 @@
     <string name="run_end_action_copy">Copy details</string>
     <string name="run_end_action_dismiss">Dismiss</string>
 
+    <string name="already_running_message">Conifer is already running. Switch to the open window to keep writing.</string>
+    <string name="already_running_close">Close</string>
+
     <string name="shortcuts_title">Keyboard shortcuts</string>
     <string name="shortcuts_content_show">Show keyboard shortcuts</string>
     <string name="shortcuts_action_close">Close</string>

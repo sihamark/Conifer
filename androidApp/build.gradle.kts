@@ -24,7 +24,9 @@ fun ApkSigningConfig.fromKeystoreProperties(keystorePropertiesPath: String) {
 
 android {
     namespace = AppConfig.namespace
-    compileSdk = AppConfig.targetSdk
+    compileSdk {
+        version = release(AppConfig.targetSdk) { minorApiLevel = AppConfig.compileSdkMinor }
+    }
 
     defaultConfig {
         applicationId = AppConfig.namespace

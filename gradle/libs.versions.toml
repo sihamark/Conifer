@@ -1,34 +1,34 @@
 [versions]
 # Google
-agp = "9.5.0"
+agp = "9.5.3"
 androidx-activity = "1.13.0"
 androidx-appcompat = "1.8.0"
 androidx-core = "1.19.1"
 androidx-datastore = "1.3.0"
 androidx-room = "3.0.3"
 androidx-sqlite = "2.7.1"
-ksp = "2.3.12"
+ksp = "2.3.15"
 
 # JetBrains
-kotlin = "2.4.21"
-kotlinx-browser = "0.5.0"
+kotlin = "2.5.0"
+kotlinx-browser = "0.6.1"
 kotlinx-coroutines = "1.11.0"
 kotlinx-datetime = "0.8.0"
-kotlinx-serialization = "1.12.0"
-jetbrains-compose = "1.12.2"
-jetbrains-compose-hot-reload = "1.2.0"
-jetbrains-compose-material3 = "1.12.0-alpha03"
+kotlinx-serialization = "1.13.0"
+jetbrains-compose = "1.13.0"
+jetbrains-compose-hot-reload = "1.3.0"
+jetbrains-compose-material3 = "1.13.0"
 # Only used for currentWindowAdaptiveInfoV2()'s window size class; it brings its own window-core.
 jetbrains-compose-material3-adaptive = "1.3.0"
 jetbrains-compose-material-icons = "1.7.3"
 jetbrains-lifecycle = "2.11.0"
-ktor = "3.6.1"
+ktor = "3.6.2"
 
 # Others
 # Build-time only, for buildSrc's CopyDesktopArtifacts.
 ant = "1.10.18"
 koin = "4.2.2"
-ksafe = "3.3.0"
+ksafe = "3.3.2"
 napier = "2.7.1"
 testcontainers = "2.0.5"
 

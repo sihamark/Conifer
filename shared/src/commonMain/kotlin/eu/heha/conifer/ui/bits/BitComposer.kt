@@ -33,6 +33,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Slider
 import androidx.compose.material3.SliderDefaults
+import androidx.compose.material3.SliderState
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -292,14 +293,16 @@ private fun TimeSlider(
         // The slider works in 15-minute slots (0 = 00:00 … LAST = 23:45) so the discrete
         // steps line up exactly and draw a tick mark at every quarter hour.
         val interactionSource = remember { MutableInteractionSource() }
+        val sliderState = remember {
+            SliderState(steps = INTERMEDIATE_STEPS, trackRange = 0f..LAST_STEP_SLOT.toFloat())
+        }
+        // The unrounded position rather than the slot, so a time the picker made between two
+        // ticks — 12:07 — comes to rest on the nearer of them; see [sliderPosition].
+        sliderState.value = time.sliderPosition
         Slider(
-            // The unrounded position rather than the slot, so a time the picker made between two
-            // ticks — 12:07 — comes to rest on the nearer of them; see [sliderPosition].
-            value = time.sliderPosition,
+            state = sliderState,
             onValueChange = { slot -> onSelectTime(timeAtSlot(slot.roundToInt())) },
             interactionSource = interactionSource,
-            valueRange = 0f..LAST_STEP_SLOT.toFloat(),
-            steps = INTERMEDIATE_STEPS,
             thumb = {
                 SliderDefaults.Thumb(
                     interactionSource,

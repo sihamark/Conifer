@@ -4,7 +4,6 @@ import eu.heha.conifer.log.LAST_RUN_FILE_NAME
 import eu.heha.conifer.log.LOG_FILE_PREFIX
 import eu.heha.conifer.log.LastRunStore
 import eu.heha.conifer.log.LogFileSink
-import eu.heha.conifer.log.LogTailReader
 import kotlinx.browser.localStorage
 
 /**
@@ -89,6 +88,7 @@ private class LocalStorageLogFileSink(fileName: String) : LogFileSink {
 /** The last-run record, in the one place a browser has that survives the page going away. */
 private object LocalStorageLastRunStore : LastRunStore {
     override fun write(text: String) {
+        @Suppress("RETURN_VALUE_NOT_USED")
         runCatching { localStorage.setItem(LAST_RUN_KEY, text) }
     }
 

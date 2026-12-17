@@ -43,6 +43,9 @@ class FileAntilog(
         scope.launch {
             for (line in lines) {
                 // A log file that can't be written is a lost log line, never a crash.
+                // TODO(kotlin 2.5): once Android Studio supports Kotlin 2.5, replace every
+                //  @Suppress("RETURN_VALUE_NOT_USED") runCatching with `val _ = runCatching`.
+                @Suppress("RETURN_VALUE_NOT_USED")
                 runCatching { sink.appendLine(line) }
             }
         }
@@ -100,6 +103,7 @@ class FileAntilog(
     ) {
         while (true) {
             val queued = lines.tryReceive().getOrNull() ?: break
+            @Suppress("RETURN_VALUE_NOT_USED")
             runCatching { sink.appendLine(queued) }
         }
         val line = formatLogLine(
@@ -110,6 +114,7 @@ class FileAntilog(
             message = message,
             timeZone = timeZone,
         )
+        @Suppress("RETURN_VALUE_NOT_USED")
         runCatching { sink.appendLine(line) }
     }
 }

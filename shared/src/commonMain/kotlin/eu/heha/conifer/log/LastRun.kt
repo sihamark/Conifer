@@ -127,6 +127,7 @@ fun readLastRun(store: LastRunStore?): LastRunRecord? {
  */
 fun writeLastRun(store: LastRunStore?, record: LastRunRecord) {
     store ?: return
+    @Suppress("RETURN_VALUE_NOT_USED")
     runCatching { store.write(AppJson.encodeToString(record)) }
 }
 

@@ -50,6 +50,7 @@ internal fun readLogTail(folder: File, fileName: String, maxChars: Int): String?
  */
 internal class FileLastRunStore(private val file: File) : LastRunStore {
     override fun write(text: String) {
+        @Suppress("RETURN_VALUE_NOT_USED")
         runCatching { file.writeText(text) }
     }
 

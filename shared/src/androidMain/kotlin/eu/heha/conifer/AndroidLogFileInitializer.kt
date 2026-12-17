@@ -2,8 +2,8 @@ package eu.heha.conifer
 
 import android.content.Context
 import eu.heha.conifer.log.LAST_RUN_FILE_NAME
-import eu.heha.conifer.log.LastRunStore
 import eu.heha.conifer.log.LOG_FILE_PREFIX
+import eu.heha.conifer.log.LastRunStore
 import eu.heha.conifer.log.LogFileSink
 import eu.heha.conifer.log.LogTailReader
 import eu.heha.conifer.log.MAX_LOG_FILES
@@ -49,6 +49,7 @@ class AndroidLogFileInitializer(private val context: Context) : LogFileInitializ
  */
 private class AndroidLastRunStore(private val file: File) : LastRunStore {
     override fun write(text: String) {
+        @Suppress("RETURN_VALUE_NOT_USED")
         runCatching { file.writeText(text) }
     }
 

@@ -35,7 +35,16 @@ private val MIN_WINDOW_SIZE = DpSize(300.dp, 480.dp)
 private fun DpSize.toAwtDimension() =
     Dimension(width.value.roundToInt(), height.value.roundToInt())
 
-fun main() = application {
+fun main() {
+    // Before initialize: that writes this run's record and log, which a second copy must not touch.
+    if (!acquireSingleInstanceLock()) {
+        application { AlreadyRunningDialog(onClose = ::exitApplication) }
+        return
+    }
+    coniferApplication()
+}
+
+private fun coniferApplication() = application {
     ConiferApp.initialize(
         isDebug = isJvmDebugLaunch,
         platform = JvmPlatform,

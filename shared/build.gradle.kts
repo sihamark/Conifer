@@ -1,4 +1,3 @@
-import org.jetbrains.kotlin.gradle.ExperimentalWasmDsl
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
@@ -22,7 +21,9 @@ kotlin {
 
     android {
         namespace = AppConfig.namespace + ".core"
-        compileSdk = AppConfig.targetSdk
+        compileSdk {
+            version = release(AppConfig.targetSdk) { minorApiLevel = AppConfig.compileSdkMinor }
+        }
         minSdk = AppConfig.minSdk
 
         packaging {
@@ -52,7 +53,6 @@ kotlin {
 
     jvm()
 
-    @OptIn(ExperimentalWasmDsl::class)
     wasmJs {
         browser {
             testTask {
@@ -125,7 +125,6 @@ kotlin {
             implementation(libs.ktor.client.darwin)
         }
         jvmMain.dependencies {
-            implementation(compose.desktop.currentOs)
             implementation(libs.kotlinx.coroutines.swing)
             implementation(libs.androidx.sqlite.bundled)
             implementation(libs.ktor.client.okhttp)
@@ -134,7 +133,7 @@ kotlin {
             implementation(libs.androidx.sqlite.web)
             // The Web Worker that backs WebWorkerSQLiteDriver is not shipped by androidx; we vendor
             // their example worker as a local npm package (it pulls in @sqlite.org/sqlite-wasm).
-            implementation(npm("sqlite-web-worker", project.file("sqlite-web-worker")))
+            npm("sqlite-web-worker", project.file("sqlite-web-worker"))
             implementation(libs.ktor.client.js)
         }
     }

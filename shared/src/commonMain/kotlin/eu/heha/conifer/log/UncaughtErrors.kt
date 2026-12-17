@@ -43,6 +43,7 @@ internal fun logUncaughtError(
     at: Instant = Clock.System.now(),
 ) {
     val message = "uncaught error" + (error.message?.let { ": $it" } ?: "")
+    @Suppress("RETURN_VALUE_NOT_USED")
     runCatching {
         if (fileAntilog == null) {
             // No log file on this platform - the browser has no file system to keep one in - so the

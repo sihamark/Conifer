@@ -11,6 +11,7 @@ import io.ktor.client.request.request
 import io.ktor.client.statement.bodyAsText
 import io.ktor.http.HttpHeaders
 import io.ktor.http.HttpStatusCode
+import io.ktor.http.headersOf
 import kotlinx.coroutines.test.runTest
 import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
@@ -72,6 +73,30 @@ class HttpLoggingTest {
             logged.contains(password),
             "the credential must be sanitized before logging, got:\n$logged"
         )
+    }
+
+    @Test
+    fun sessionCookiesAreNeverLogged() = runTest {
+        val session = "oc_sessionPassphrase=s3cr3t-session"
+
+        HttpClient(
+            MockEngine {
+                respond(
+                    "ok",
+                    HttpStatusCode.OK,
+                    headersOf(HttpHeaders.SetCookie, session)
+                )
+            }
+        ).config { installHttpLogging() }
+            .request("https://cloud.example.org/x") { header(HttpHeaders.Cookie, session) }
+            .bodyAsText()
+
+        val logged = recorded.text()
+        assertTrue(
+            logged.contains(HttpHeaders.SetCookie, ignoreCase = true),
+            "the header should still be listed"
+        )
+        assertFalse(logged.contains("s3cr3t-session"), "cookies must be sanitized, got:\n$logged")
     }
 
     @Test

@@ -5,6 +5,11 @@
 - desktop and Android check GitHub once a day for a newer release and show a small hint in the app
   bar, which opens the release page or hides that version; a switch in the sync settings turns
   the check off. Debug and modified builds never check
+- updated dependencies: Kotlin 2.5.0, Compose Multiplatform 1.13.0 (material3 now stable), AGP
+  9.5.3, Gradle 9.9.4, Ktor 3.6.2 and others; Android now compiles against SDK 37.2
+- desktop: only one copy of the app runs at a time; a second one says so and closes, instead of
+  sharing the database and reporting the first one's run as having ended unexpectedly
+- the HTTP log no longer writes Nextcloud's session cookies
 
 ## Version 1.3.1 (31.10.2026)
 

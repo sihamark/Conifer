@@ -25,8 +25,9 @@ const val HTTP_LOG_TAG: String = "http"
  * [level] defaults to [LogLevel.HEADERS] rather than [LogLevel.ALL] on purpose: the Login Flow v2
  * poll response body *is* the app password, and [eu.heha.conifer.log.redactSecrets] only catches
  * `password=` in form/URL shape, not the `"appPassword": "..."` JSON the server actually sends.
- * Headers are safe to log because `Authorization` is replaced here, before the line is ever
- * formatted - so it never reaches the log file *or* the debug console.
+ * Headers are safe to log because `Authorization`, `Cookie` and `Set-Cookie` (Nextcloud's session)
+ * are replaced here, before the line is ever formatted - so they never reach the log file *or* the
+ * debug console.
  *
  * Pass [LogLevel.ALL] only against a throwaway account.
  */
@@ -34,9 +35,12 @@ fun HttpClientConfig<*>.installHttpLogging(level: LogLevel = LogLevel.HEADERS) {
     install(Logging) {
         logger = NapierHttpLogger
         this.level = level
-        sanitizeHeader { header -> header.equals(HttpHeaders.Authorization, ignoreCase = true) }
+        sanitizeHeader { header -> SANITIZED_HEADERS.any { it.equals(header, ignoreCase = true) } }
     }
 }
+
+private val SANITIZED_HEADERS =
+    listOf(HttpHeaders.Authorization, HttpHeaders.Cookie, HttpHeaders.SetCookie)
 
 private object NapierHttpLogger : Logger {
     override fun log(message: String) {
